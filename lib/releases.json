@@ -1,0 +1,321 @@
+[
+ {
+  "version": "0.2.0",
+  "date": "2026-11-19",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.2.0",
+  "news": [
+   "Your game settings match in every instance",
+   "Memory and settings beside Play",
+   "Big modpacks get more memory by themselves"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_aarch64.dmg",
+    "mb": 10
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_x64.dmg",
+    "mb": 11
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_x64-setup.exe",
+    "mb": 8
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_arm64-setup.exe",
+    "mb": 8
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_amd64.AppImage",
+    "mb": 90
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_aarch64.AppImage",
+    "mb": 87
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_amd64.deb",
+    "mb": 12
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp_0.2.0_arm64.deb",
+    "mb": 11
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp-0.2.0-1.x86_64.rpm",
+    "mb": 12
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.2.0/Wisp-0.2.0-1.aarch64.rpm",
+    "mb": 11
+   }
+  }
+ },
+ {
+  "version": "0.1.9",
+  "date": "2026-11-19",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.1.9",
+  "news": [
+   "Quitting isn't a crash any more",
+   "Crouch spam crouches like the game"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_aarch64.dmg",
+    "mb": 10
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_x64.dmg",
+    "mb": 11
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_x64-setup.exe",
+    "mb": 8
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_arm64-setup.exe",
+    "mb": 8
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_amd64.AppImage",
+    "mb": 90
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_aarch64.AppImage",
+    "mb": 87
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_amd64.deb",
+    "mb": 12
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp_0.1.9_arm64.deb",
+    "mb": 11
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp-0.1.9-1.x86_64.rpm",
+    "mb": 12
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.9/Wisp-0.1.9-1.aarch64.rpm",
+    "mb": 11
+   }
+  }
+ },
+ {
+  "version": "0.1.8",
+  "date": "2026-11-18",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.1.8",
+  "news": [
+   "A page for every instance",
+   "Settings follow you between instances",
+   "Sync does more by itself",
+   "The mod fixer is smarter, and careful"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_aarch64.dmg",
+    "mb": 10
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_x64.dmg",
+    "mb": 11
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_x64-setup.exe",
+    "mb": 8
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_arm64-setup.exe",
+    "mb": 8
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_amd64.AppImage",
+    "mb": 90
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_aarch64.AppImage",
+    "mb": 87
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_amd64.deb",
+    "mb": 12
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp_0.1.8_arm64.deb",
+    "mb": 11
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp-0.1.8-1.x86_64.rpm",
+    "mb": 12
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.8/Wisp-0.1.8-1.aarch64.rpm",
+    "mb": 11
+   }
+  }
+ },
+ {
+  "version": "0.1.7",
+  "date": "2026-11-18",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.1.7",
+  "news": [
+   "Cloud sync",
+   "Switches shaped like Wisp's ghost",
+   "CurseForge only shows up when there's a key for it"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_aarch64.dmg",
+    "mb": 10
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_x64.dmg",
+    "mb": 11
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_x64-setup.exe",
+    "mb": 8
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_arm64-setup.exe",
+    "mb": 8
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_amd64.AppImage",
+    "mb": 89
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_aarch64.AppImage",
+    "mb": 87
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_amd64.deb",
+    "mb": 11
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp_0.1.7_arm64.deb",
+    "mb": 11
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp-0.1.7-1.x86_64.rpm",
+    "mb": 11
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.7/Wisp-0.1.7-1.aarch64.rpm",
+    "mb": 11
+   }
+  }
+ },
+ {
+  "version": "0.1.6",
+  "date": "2026-11-17",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.1.6",
+  "news": [
+   "Wisp updates itself from here on",
+   "Bring your own modpacks and mods",
+   "Speed up",
+   "Screenshots in albums",
+   "A quicker Skins page",
+   "Tabs that stay put",
+   "Ready for when Play works"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_aarch64.dmg",
+    "mb": 10
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_x64.dmg",
+    "mb": 10
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_x64-setup.exe",
+    "mb": 8
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_arm64-setup.exe",
+    "mb": 7
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_amd64.AppImage",
+    "mb": 89
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_aarch64.AppImage",
+    "mb": 87
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_amd64.deb",
+    "mb": 11
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp_0.1.6_arm64.deb",
+    "mb": 11
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp-0.1.6-1.x86_64.rpm",
+    "mb": 11
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.6/Wisp-0.1.6-1.aarch64.rpm",
+    "mb": 11
+   }
+  }
+ },
+ {
+  "version": "0.1.5",
+  "date": "2026-11-16",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.1.5",
+  "news": [
+   "Servers",
+   "A mod fixer",
+   "Quick play",
+   "A simpler sidebar",
+   "Skins in a Minecraft-style world",
+   "Layers in the skin editor"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_aarch64.dmg",
+    "mb": 9
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_x64.dmg",
+    "mb": 10
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_x64-setup.exe",
+    "mb": 7
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_arm64-setup.exe",
+    "mb": 7
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_amd64.AppImage",
+    "mb": 88
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_aarch64.AppImage",
+    "mb": 86
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_amd64.deb",
+    "mb": 10
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp_0.1.5_arm64.deb",
+    "mb": 10
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp-0.1.5-1.x86_64.rpm",
+    "mb": 10
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.1.5/Wisp-0.1.5-1.aarch64.rpm",
+    "mb": 10
+   }
+  }
+ }
+]

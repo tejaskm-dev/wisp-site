@@ -1,0 +1,30 @@
+{
+  "name": "wisp-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 4310",
+    "prebuild": "node --no-warnings scripts/release.mjs",
+    "build": "next build",
+    "serve": "python3 -m http.server 4311 -d out",
+    "typecheck": "tsc --noEmit",
+    "test": "node --no-warnings scripts/release.test.mjs",
+    "art": "python3 scripts/art.py"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^5.3.1",
+    "@fontsource/jersey-10": "^5.3.1",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32",
+    "motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
