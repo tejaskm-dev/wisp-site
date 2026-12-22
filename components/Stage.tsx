@@ -5,7 +5,7 @@ export function Stage({ bg, focus = 50, children, className = '' }: { bg?: strin
   return (
     <div className={`stage-box ${className}`} aria-hidden="true">
       <div className="stage" style={{ '--focus': focus } as React.CSSProperties}>
-        {bg && <img className="stage-bg" src={art(bg)} srcSet={artSet(bg)} sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async" />}
+        {bg && <div className="stage-bg"><img data-plate="" data-solid="" src={art(bg)} srcSet={artSet(bg)} sizes="max(100vw, 178vh)" alt="" loading="lazy" decoding="async" /></div>}
         {children}
       </div>
     </div>
@@ -22,16 +22,18 @@ export function Piece({ src, x, y, w, className = '', children, style, ...rest }
 }
 
 /** A row of clouds with no ends: the painting and its mirror, meeting in the middle of the screen, so sliding it never shows an edge. */
-export function Strip({ src, className = '', ...rest }: { src: string; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={`strip ${className}`} {...rest}>{[0, 1].map((i) => <img key={i} src={art(src)} alt="" decoding="async" />)}</div>
+export function Strip({ src, tone, wait, first, className = '', ...rest }: { src: string; tone?: string; wait?: boolean; first?: boolean; className?: string } & React.HTMLAttributes<HTMLDivElement>) {
+  // Tinted copies are made by scripts/art.py. `wait` leaves fetching to whoever shows it.
+  const url = art(tone ? `${src}-${tone}` : src)
+  return <div className={`strip ${className}`} {...rest}>{[0, 1].map((i) => <img key={i} data-plate="" {...(wait ? { 'data-src': url } : { src: url })} alt="" decoding="async" loading={first ? undefined : 'lazy'} />)}</div>
 }
 
 /** Clouds that belong to two sections at once, so no section ends on a straight line. */
 export function Seam({ tone = 'night' }: { tone?: 'night' | 'wood' | 'red' | 'paper' | 'dawn' }) {
   return (
     <div className={`seam tone-${tone}`} aria-hidden="true">
-      <Strip src="clouds-medium" className="seam-back" data-drift="-1" />
-      <Strip src="clouds-big" className="seam-front" data-drift="1" />
+      <Strip src="clouds-medium" tone="back" className="seam-back" data-drift="-1" />
+      <Strip src="clouds-big" tone={tone} className="seam-front" data-drift="1" />
     </div>
   )
 }

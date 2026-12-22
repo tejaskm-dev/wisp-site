@@ -15,10 +15,13 @@ export function Scrollbar() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const root = document.documentElement, bar = rail.current!, lamp = thumb.current!
     root.dataset.bar = ''
-    const max = () => Math.max(1, root.scrollHeight - innerHeight)
-    const paint = () => { const p = Math.min(1, scrollY / max()); lamp.style.transform = `translate3d(0, ${p * bar.clientHeight}px, 0)`; fill.current!.style.transform = `scaleY(${p})` }
+    // Sizes are read when they change, never while scrolling.
+    let far = 1, tall = 0
+    const max = () => far
+    const paint = () => { const p = Math.min(1, scrollY / far); lamp.style.transform = `translate3d(0, ${p * tall}px, 0)`; fill.current!.style.transform = `scaleY(${p})` }
     const measure = () => {
-      bar.hidden = root.scrollHeight <= innerHeight + 4
+      far = Math.max(1, root.scrollHeight - innerHeight)
+      bar.hidden = far <= 4; tall = bar.clientHeight
       setStops(path === '/' ? STOPS.flatMap(([id, name]) => { const y = placeOf(id); return y === null ? [] : [{ id, name, at: Math.min(1, Math.max(0, y / max())) }] }) : [])
       paint()
     }

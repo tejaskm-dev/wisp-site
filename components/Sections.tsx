@@ -92,13 +92,13 @@ export function Worlds({ lead }: Lead) {
       <Words id="worlds" lead={lead} title="Every evening, kept" text="Wisp keeps a copy of your world after every play session. Pull a plaque to see the evening it remembers." />
       <div className="rope-line"><div className="rope-run">
         <div className="rope-post" aria-hidden="true"><img src={art('beam')} alt="" /></div><div className="rope-beam" aria-hidden="true" style={{ backgroundImage: `url(${art('beam')})` }} />
-        <img className="rope" src={art('rope-streamers')} alt="" aria-hidden="true" />
+        <img className="rope" src={art('rope-streamers')} alt="" loading="lazy" aria-hidden="true" />
         <ul className="plaques">
           {EVENINGS.map(([id, name, when], i) => (
             <li key={id} className="plaque-swing" style={{ '--x': HANGS[i][0], '--y': HANGS[i][1] } as React.CSSProperties}>
               <motion.div className="plaque" animate={on === i ? { y: 0, scale: 1.14 } : { y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }} style={{ zIndex: on === i ? 3 : 1 }}>
                 <button aria-expanded={on === i} onClick={() => { setOn(on === i ? null : i); setBack(false) }}>
-                  <img className="plaque-wood" src={art('plaque')} alt="" /><img className="plaque-art" src={art('w-' + id)} alt="" loading="lazy" />
+                  <img className="plaque-wood" src={art('plaque')} alt="" loading="lazy" /><img className="plaque-art" src={art('w-' + id)} alt="" loading="lazy" />
                   <span className="plaque-name">{name}</span><span className="plaque-when">{when}</span>
                 </button>
                 <AnimatePresence>{on === i && <motion.div className="plaque-go" initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}><button className="px-button small" onClick={() => setBack(true)}>{back ? 'Back in that evening' : 'Go back to here'}</button></motion.div>}</AnimatePresence>
@@ -177,10 +177,10 @@ export function Servers({ lead }: Lead) {
     <section className="scene servers" id="servers" ref={ref} aria-labelledby="servers-h">
       <Stage focus={62}>
         <div className="tea-room"><img src={art('tea-room')} alt="" loading="lazy" />
-          <i className="guest" style={{ left: '37%', bottom: '46%' }}><img src={art('ghost-teal')} alt="" /></i><i className="guest" style={{ left: '56%', bottom: '46%' }}><img src={art('ghost-tea')} alt="" /></i>
-          <i className="guest" style={{ left: '34%', bottom: '18%' }}><img src={art('ghost-pink')} alt="" /></i><i className="guest" style={{ left: '59%', bottom: '18%' }}><img src={art('ghost-red')} alt="" /></i>
+          <i className="guest" style={{ left: '37%', bottom: '46%' }}><img src={art('ghost-teal')} alt="" loading="lazy" /></i><i className="guest" style={{ left: '56%', bottom: '46%' }}><img src={art('ghost-tea')} alt="" loading="lazy" /></i>
+          <i className="guest" style={{ left: '34%', bottom: '18%' }}><img src={art('ghost-pink')} alt="" loading="lazy" /></i><i className="guest" style={{ left: '59%', bottom: '18%' }}><img src={art('ghost-red')} alt="" loading="lazy" /></i>
         </div>
-        <div className="doors"><img className="door-a" src={art('door')} alt="" /><img className="door-b" src={art('door')} alt="" /></div>
+        <div className="doors"><img className="door-a" src={art('door')} alt="" loading="lazy" /><img className="door-b" src={art('door')} alt="" loading="lazy" /></div>
         <img className="stage-front" src={art('tea-front')} alt="" loading="lazy" />
         <Piece src="shadow-box" x={300} y={690} w={185} className="shade" /><Piece src="shadow-hat" x={780} y={690} w={150} className="shade" /><Piece src="shadow-leaf" x={1370} y={690} w={115} className="shade" />
         <Piece x={870} y={850} w={215} className="host"><img className="bob" src={art('host-wave')} alt="" loading="lazy" /></Piece>

@@ -5,6 +5,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { art } from '@/lib/art'
 import { useReleases } from '@/lib/useReleases'
+import { Fold } from './Fold'
 import { Files } from './Files'
 import { Petals, Stage, Strip } from './Stage'
 
@@ -46,7 +47,7 @@ export function Versions() {
                 <header><h2 id={`v-${r.version}`}>{r.version}</h2>{newest && <span className="soon">Newest</span>}<time dateTime={r.date}>{day(r.date)}</time></header>
                 {r.news.length > 0 && <ul className="v-news">{r.news.map((n) => <li key={n}>{n}</li>)}</ul>}
                 {newest && <Link className="px-button red" href="/download/">Get Wisp</Link>}
-                <details open={newest || undefined}><summary>{newest ? 'All its files' : 'Download this version'}</summary><Files release={r} /></details>
+                <Fold open={newest || undefined} title={newest ? 'All its files' : 'Download this version'}><Files release={r} /></Fold>
                 <a className="v-notes" href={r.page}>Read the full notes for {r.version}</a>
               </article>
             </li>

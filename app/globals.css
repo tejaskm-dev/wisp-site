@@ -1,6 +1,6 @@
 :root {
   --ink: #17110e; --cream: #f4e6cf; --deep: #8a1f17; --amber: #f0a04b; --copper: #a8643c;
-  --body: 'Figtree Variable', system-ui, sans-serif; --pixel: 'Jersey 10', 'Figtree Variable', monospace;
+  --body: var(--figtree), system-ui, sans-serif; --pixel: var(--jersey), var(--figtree), monospace;
   --u: 4px;
   /* Corners cut in two square steps, like blocks. */
   --steps: polygon(0 calc(var(--u)*2), var(--u) calc(var(--u)*2), var(--u) var(--u), calc(var(--u)*2) var(--u), calc(var(--u)*2) 0, calc(100% - var(--u)*2) 0, calc(100% - var(--u)*2) var(--u), calc(100% - var(--u)) var(--u), calc(100% - var(--u)) calc(var(--u)*2), 100% calc(var(--u)*2), 100% calc(100% - var(--u)*2), calc(100% - var(--u)) calc(100% - var(--u)*2), calc(100% - var(--u)) calc(100% - var(--u)), calc(100% - var(--u)*2) calc(100% - var(--u)), calc(100% - var(--u)*2) 100%, calc(var(--u)*2) 100%, calc(var(--u)*2) calc(100% - var(--u)), var(--u) calc(100% - var(--u)), var(--u) calc(100% - var(--u)*2), 0 calc(100% - var(--u)*2));
@@ -10,7 +10,7 @@ html { background: var(--ink); color: var(--cream); font-family: var(--body); -w
 html.lenis { height: auto; }
 body { font-size: 1.0625rem; line-height: 1.55; }
 main { overflow-x: clip; }
-img { max-width: 100%; display: block; height: auto; }
+img { max-width: 100%; display: block; height: auto; } canvas { display: block; height: auto; }
 a { color: inherit; } button { font: inherit; color: inherit; }
 ul, ol { list-style: none; padding: 0; }
 h1, h2 { font-family: var(--pixel); font-weight: 400; line-height: 0.78; text-transform: uppercase; text-wrap: balance; }
@@ -36,7 +36,7 @@ main:focus { outline: none; }
 html[data-bar] { scrollbar-width: none; } html[data-bar]::-webkit-scrollbar { display: none; }
 .rail { display: none; } html[data-bar] .rail:not([hidden]) { display: block; }
 .rail { position: fixed; z-index: 45; right: 0; top: 96px; bottom: 56px; width: 34px; cursor: pointer; touch-action: none; user-select: none; }
-.rail-line { position: absolute; right: 14px; top: 0; bottom: 0; width: 6px; background: #3a231a; box-shadow: 0 0 0 2px #140d0a; } .rail-fill { width: 100%; height: 100%; background: var(--amber); transform-origin: 50% 0; transform: scaleY(0); }
+.rail-line { position: absolute; right: 14px; top: 0; bottom: 0; width: 6px; background: #3a231a; box-shadow: 0 0 0 2px #140d0a; } .rail-fill { will-change: transform; width: 100%; height: 100%; background: var(--amber); transform-origin: 50% 0; transform: scaleY(0); }
 .rail-stop { position: absolute; right: 5px; width: 24px; height: 24px; margin-top: -12px; display: grid; place-items: center; } .rail-stop::before { content: ''; width: 12px; height: 12px; background: #c98a52; box-shadow: 0 0 0 2px #140d0a; transition: scale 0.15s; } .rail-stop:hover::before { scale: 1.35; background: var(--cream); }
 .rail-stop span { position: absolute; right: 32px; background: #2a1710; padding: 5px 12px; font: 400 1.4rem/1.1 var(--pixel); white-space: nowrap; opacity: 0; translate: 8px 0; pointer-events: none; transition: opacity 0.15s, translate 0.15s; } .rail-stop:hover span { opacity: 1; translate: 0; }
 .rail-lamp { position: absolute; right: 0; top: -26px; width: 34px; cursor: grab; } .rail-lamp img { width: 100%; transform-origin: 50% 0; pointer-events: none; transition: scale 0.18s; filter: drop-shadow(0 0 10px rgb(255 165 70 / 0.75)); } .rail-lamp:hover img, .rail[data-held] .rail-lamp img { scale: 1.2; } .rail[data-held], .rail[data-held] .rail-lamp { cursor: grabbing; }
@@ -76,7 +76,7 @@ html[data-bar] { scrollbar-width: none; } html[data-bar]::-webkit-scrollbar { di
 /* The last scene. */
 .foot { position: relative; z-index: 3; margin-top: -18svh; min-height: 118svh; overflow: hidden; isolation: isolate; display: grid; grid-template-rows: auto 1fr; }
 .foot-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24svh); mask-image: linear-gradient(transparent, #000 24svh); } .foot-road { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; transform-origin: 50% 66%; } .foot-scene::after { content: ''; position: absolute; inset: auto 0 0; height: 48%; background: linear-gradient(transparent, rgb(18 9 7 / 0.94) 72%); }
-.foot-clouds { --w: max(120vw, 1200px); top: 0; z-index: 0; } .foot-clouds img { filter: brightness(0.62) saturate(0.85); }
+.foot-clouds { --w: max(120vw, 1200px); top: 0; z-index: 0; }
 .foot-gate { position: relative; z-index: 1; margin-top: max(25vw, 260px); } .foot-beam { height: 44px; background: #7d2418 center / auto 100% repeat-x; box-shadow: 0 6px 0 #2a0d08; }
 .foot-lamps { display: flex; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 70px); height: clamp(230px, 23vw, 330px); }
 .foot-lamps a { display: grid; justify-items: center; text-decoration: none; transform-origin: 50% 0; animation: hang 5s ease-in-out var(--d) infinite; } .foot-lamps a::before { content: ''; width: 4px; height: calc(18px + var(--drop) * clamp(20px, 2.6vw, 38px)); background: #3a1c10; margin-bottom: -4px; } .foot-lamps img { height: clamp(74px, 7.4vw, 108px); width: auto; filter: brightness(0.86) drop-shadow(0 0 14px rgb(255 160 60 / 0.45)); transition: scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.3s; } .foot-lamps b { font: 400 clamp(1.45rem, 1.9vw, 1.9rem)/1 var(--pixel); margin-top: 8px; padding: 5px 10px; background: rgb(20 10 7 / 0.86); } .foot-lamps a:hover img, .foot-lamps a:focus-visible img { scale: 1.16; filter: brightness(1.15) drop-shadow(0 0 30px rgb(255 180 80 / 0.95)); } .foot-lamps a:hover b { color: #ffd08c; } .foot-lamps a[aria-current] b { background: var(--cream); color: #23130d; }
@@ -84,3 +84,6 @@ html[data-bar] { scrollbar-width: none; } html[data-bar]::-webkit-scrollbar { di
 .foot-bye { font: 400 clamp(4.29rem, 12.5vw, 11.9rem)/0.9 var(--pixel); text-transform: uppercase; } .foot-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; } .legal { font-size: 0.875rem; color: #e6d3b6; max-width: 60ch; margin-top: 10px; }
 .foot .petals { z-index: 2; }
 @media (max-width: 760px) { .foot { min-height: 0; } .foot-lamps { display: grid; grid-template-columns: repeat(4, 1fr); height: auto; padding: 0 8px; } .foot-lamps li { --drop: 0 !important; } .foot-lamps img { height: 66px; } .foot-lamps b { font-size: 1.35rem; padding: 4px 6px; } .foot-end { padding-top: 40px; } }
+
+/* Nothing moves while it is off the screen. It carries on from the same place when it comes back. */
+[data-off], [data-off] *, [data-off] *::before, [data-off] *::after { animation-play-state: paused !important; }

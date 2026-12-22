@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Fold } from '@/components/Fold'
 import { art } from '@/lib/art'
 
 export const metadata: Metadata = { title: 'Help', description: 'Short answers about Wisp.' }
@@ -15,9 +16,9 @@ const ASK: [string, React.ReactNode][] = [
 export default function Help() {
   return (
     <section className="help" aria-labelledby="help-h">
-      <img className="help-back" src={art('hill')} alt="" aria-hidden="true" />
+      <div className="help-back" aria-hidden="true"><img src={art('hill')} alt="" /></div>
       <div className="help-head"><h1 id="help-h">Ask the lantern</h1><img src={art('ghost-look-front')} alt="" aria-hidden="true" /></div>
-      <div className="help-list">{ASK.map(([q, a], i) => <details key={q} open={i === 1}><summary>{q}</summary><p>{a}</p></details>)}</div>
+      <div className="help-list">{ASK.map(([q, a], i) => <Fold key={q} title={q} open={i === 1}><p>{a}</p></Fold>)}</div>
     </section>
   )
 }

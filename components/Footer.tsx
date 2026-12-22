@@ -30,7 +30,7 @@ export function Footer() {
   return (
     <footer className="foot" ref={root}>
       <div className="foot-scene" aria-hidden="true"><img className="foot-road" src={art('tunnel')} srcSet={artSet('tunnel')} sizes="max(100vw, 178vh)" alt="" loading="lazy" /></div>
-      <Strip src="clouds-big" className="foot-clouds" aria-hidden="true" />
+      <Strip src="clouds-big" tone="foot" className="foot-clouds" aria-hidden="true" />
       <div className="foot-gate">
         <div className="foot-beam" aria-hidden="true" style={{ backgroundImage: `url(${art('beam')})` }} />
         <nav aria-label="All pages"><ul className="foot-lamps">{LAMPS.map(([name, href], i) => <li key={href} style={{ '--drop': [3, 2, 1, 0, 0, 1, 2, 3][i], '--d': `${-i * 0.8}s` } as React.CSSProperties}><Link href={href} aria-current={path === href ? 'page' : undefined}><img src={art(PAPER[i])} alt="" loading="lazy" /><b>{name}</b></Link></li>)}</ul></nav>

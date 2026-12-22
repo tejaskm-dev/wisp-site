@@ -32,6 +32,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
     return () => mm.revert()
   }, [path])
 
+  // Pause whatever is well off the screen.
+  useEffect(() => {
+    const io = new IntersectionObserver((all) => all.forEach((e) => e.target.toggleAttribute('data-off', !e.isIntersecting)), { rootMargin: '25% 0px' })
+    document.querySelectorAll('#main section, #main > div > *, .stop, .v-row, .foot').forEach((el) => { if (!el.classList.contains('journey-view') && !el.classList.contains('slots')) io.observe(el) })
+    return () => { io.disconnect(); document.querySelectorAll('[data-off]').forEach((el) => el.removeAttribute('data-off')) }
+  }, [path])
+
   // You carry the light: it follows the pointer, or whatever the keyboard has reached.
   useEffect(() => {
     const el = light.current!

@@ -4,6 +4,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { art } from '@/lib/art'
 import { goTo, placeOf, scroller } from '@/lib/scroll'
+import { hold, release, sharpen } from '@/lib/plates'
 import { Petals, Strip } from './Stage'
 
 /** 'walk': the scenes share one view and dissolve into each other. 'flow': they follow each other down the page. */
@@ -11,6 +12,9 @@ export type Mode = 'walk' | 'flow' | null
 export const JourneyMode = createContext<Mode>('flow')
 const WALK = '(min-width: 761px) and (min-aspect-ratio: 1/1) and (min-height: 560px) and (prefers-reduced-motion: no-preference)'
 const PLACES = [['top', 'night'], ['looks', 'night'], ['packs', 'wood'], ['worlds', 'night'], ['skins', 'red'], ['friends', 'night'], ['servers', 'paper'], ['sync', 'dawn']] as const
+
+/** Not on a slow or metered connection. */
+const roomy = () => { const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection; return !net?.saveData && (!net?.effectiveType || net.effectiveType === '4g') }
 
 export function Journey({ children }: { children: React.ReactNode }) {
   const [mode, setMode] = useState<Mode>(null)
@@ -24,16 +28,33 @@ export function Journey({ children }: { children: React.ReactNode }) {
   }, [])
 
   useEffect(() => {
+    if (mode !== 'flow') return
+    const all = window.setTimeout(() => roomy() && root.current!.querySelectorAll('img').forEach((m) => { if (m.offsetParent) m.loading = 'eager' }), 2500)
+    return () => clearTimeout(all)
+  }, [mode])
+
+  useEffect(() => {
     if (mode !== 'walk') return
     gsap.registerPlugin(ScrollTrigger)
     const el = root.current!
+    const clouds = (n: number) => { const v = PLACES[n] && el.querySelector(`[data-veil="${PLACES[n][0]}"]`); v?.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((m) => { m.src = m.dataset.src!; m.removeAttribute('data-src') }) }
+    // The big pictures of the scenes around you are held ready; the ones far away are let go.
+    let here = -1
+    const veilOf = (n: number) => PLACES[n] && el.querySelector(`[data-veil="${PLACES[n][0]}"]`)
+    const around = (at: number) => {
+      if (at === here) return; here = at
+      PLACES.forEach(([id], n) => { const scene = document.getElementById(id), veil = veilOf(n); if (Math.abs(n - at) <= 2) { clouds(n); hold(scene); hold(veil) } else { release(scene); release(veil) } })
+    }
+    let grew = 0; const resized = () => { clearTimeout(grew); grew = window.setTimeout(sharpen, 400) }
+    addEventListener('resize', resized)
     const ctx = gsap.context(() => {
       const scenes = PLACES.map(([id]) => document.getElementById(id))
       PLACES.forEach(([id], i) => {
         const slot = el.querySelector<HTMLElement>(`[data-slot="${id}"]`)!
         const scene = document.getElementById(id)!
         // A scene that comes near also fetches the pictures of the one after it.
-        const set = (name: string, on: boolean) => { scene.toggleAttribute(name, on); if (on) [scene, scenes[i + 1]].forEach((x) => x?.querySelectorAll('img').forEach((m) => { m.loading = 'eager' })) }
+        const set = (name: string, on: boolean) => { scene.toggleAttribute(name, on); if (on) [i, i + 1, i + 2].forEach((n) => { if (n < i + 2) scenes[n]?.querySelectorAll('img').forEach((m) => { m.loading = 'eager' }); clouds(n) }) }
+        ScrollTrigger.create({ trigger: slot, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => { if (s.isActive) around(i) }, onRefresh: (s) => { if (s.isActive) around(i) } })
         const flag = (name: string, start: string, end: string) => ScrollTrigger.create({ trigger: slot, start, end, onToggle: (s) => set(name, s.isActive), onRefresh: (s) => set(name, s.isActive) })
         // Only the scenes on screen are painted, and only the one in front can be pressed.
         if (i) flag('data-near', 'top 90%', i === PLACES.length - 1 ? 'bottom -100%' : 'bottom 5%'); else flag('data-near', 'top bottom', 'bottom 5%')
@@ -100,12 +121,13 @@ export function Journey({ children }: { children: React.ReactNode }) {
       if (s &&  !s.hasAttribute('data-front')) go(s.id) }
     document.addEventListener('click', click, true); document.addEventListener('focusin', focus)
     // Once the first screen has settled, fetch the rest of the walk, so a fast scroll never outruns the pictures.
-    const fetchAll = window.setTimeout(() => el.querySelectorAll('img').forEach((m) => { m.loading = 'eager' }), 2500)
+    // Not on a slow or metered connection: there each scene fetches the next one as you go.
+    const fetchAll = window.setTimeout(() => roomy() && (el.querySelectorAll('img').forEach((m) => { m.loading = 'eager' }), PLACES.forEach((_, n) => clouds(n))), 2500)
     const first = location.hash.slice(1)
     ScrollTrigger.sort(); ScrollTrigger.refresh()
     const land = () => { ScrollTrigger.refresh(); go(first, true) }
     if (first) { requestAnimationFrame(land); setTimeout(land, 250) }
-    return () => { clearTimeout(timer); clearTimeout(fetchAll); listen('removeEventListener'); document.removeEventListener('click', click, true); document.removeEventListener('focusin', focus); ctx.revert(); document.querySelectorAll('[data-near],[data-front],[data-warm]').forEach((n) => { n.removeAttribute('data-near'); n.removeAttribute('data-front'); n.removeAttribute('data-warm') }) }
+    return () => { clearTimeout(grew); removeEventListener('resize', resized); release(el); clearTimeout(timer); clearTimeout(fetchAll); listen('removeEventListener'); document.removeEventListener('click', click, true); document.removeEventListener('focusin', focus); ctx.revert(); document.querySelectorAll('[data-near],[data-front],[data-warm]').forEach((n) => { n.removeAttribute('data-near'); n.removeAttribute('data-front'); n.removeAttribute('data-warm') }) }
   }, [mode])
 
   return (
@@ -116,9 +138,9 @@ export function Journey({ children }: { children: React.ReactNode }) {
           <div className="veils" aria-hidden="true">
             {mode === 'walk' && PLACES.slice(1).map(([id, tone], i) => (
               <div key={id} className={`veil tone-${tone}`} data-veil={id}>
-                <Strip src="clouds-thin" className="v-thin" /><Strip src="clouds-medium" className="v-mid" />
+                <Strip wait tone={tone} src="clouds-thin" className="v-thin" /><Strip wait tone={tone} src="clouds-medium" className="v-mid" />
                 <img className="guide" src={art(i % 2 ? 'ghost-look-left' : 'ghost-look-right')} alt="" />
-                <Strip src="clouds-big" className="v-big" />
+                <Strip wait tone={tone} src="clouds-big" className="v-big" />
               </div>
             ))}
           </div>

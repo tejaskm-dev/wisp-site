@@ -38,7 +38,7 @@ export function Trail({ id }: { id: Id }) {
     <div className={`trail-page trail-${id}`} ref={root}>
       {p.stops.length > 0 && <div className="trail-back" aria-hidden="true"><div><img src={art(p.bg)} alt="" loading="lazy" /></div></div>}
       {p.stops.length > 0 && <div className="trail">
-        <Strip src="clouds-big" className="trail-clouds" aria-hidden="true" />
+        <Strip src="clouds-big" tone="trail" className="trail-clouds" aria-hidden="true" />
         <div className="trail-line" aria-hidden="true"><i className="trail-lit" /><img className="trail-ghost" src={art('ghost-from-behind')} alt="" /></div>
         <ol className="stops">
           {p.stops.map((s) => <li key={s.h} className="stop"><div className="stop-art" aria-hidden="true"><img src={art(s.art)} alt="" loading="lazy" />{s.label && <b>{s.label}</b>}</div><i className="stop-lamp" aria-hidden="true"><img src={art('lantern-round')} alt="" loading="lazy" /></i><div className="stop-words"><h2>{s.h}</h2><p>{s.p}</p>{s.next && <Soon />}</div></li>)}

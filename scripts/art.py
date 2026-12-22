@@ -1,7 +1,7 @@
 """Turns the full-size art into small web pictures in public/art.
 Run: python3 scripts/art.py  (needs Pillow). To swap a picture, replace its source and run again.
 Set WISP_ART / WISP_APP if the sources live somewhere else."""
-import os
+import math, os
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 APP = os.environ.get('WISP_APP', os.path.expanduser('~/wisp-launcher'))
@@ -50,6 +50,32 @@ def run(j):
     if crop: im = im.crop(crop)
     if im.width > w: im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
     p = f'{OUT}/{out}.webp'; im.save(p, quality=q, method=5); return os.path.getsize(p)
+def tint(im, *steps):
+    """The same sums a browser does for filter: brightness() saturate() sepia(), so the look is identical but costs nothing to draw."""
+    a = im.getchannel('A'); im = im.convert('RGB')
+    for name, v in steps:
+        if name == 'brightness': m = (v, 0, 0, 0, 0, v, 0, 0, 0, 0, v, 0)
+        elif name == 'saturate': m = (.213 + .787 * v, .715 - .715 * v, .072 - .072 * v, 0, .213 - .213 * v, .715 + .285 * v, .072 - .072 * v, 0, .213 - .213 * v, .715 - .715 * v, .072 + .928 * v, 0)
+        elif name == 'hue':
+            c, s = math.cos(math.radians(v)), math.sin(math.radians(v))
+            m = (.213 + c * .787 - s * .213, .715 - c * .715 - s * .715, .072 - c * .072 + s * .928, 0, .213 - c * .213 + s * .143, .715 + c * .285 + s * .14, .072 - c * .072 - s * .283, 0, .213 - c * .213 - s * .787, .715 - c * .715 + s * .715, .072 + c * .928 + s * .072, 0)
+        else: k = 1 - v; m = (.393 + .607 * k, .769 - .769 * k, .189 - .189 * k, 0, .349 - .349 * k, .686 + .314 * k, .168 - .168 * k, 0, .272 - .272 * k, .534 - .534 * k, .131 + .869 * k, 0)
+        im = im.convert('RGB', m)
+    im.putalpha(a); return im
+B, S, P = 'brightness', 'saturate', 'sepia'
+TONES = {'night': ((B, .6), (S, .8)), 'wood': ((B, .7), (P, .25)), 'red': ((B, .8), (S, 1.25)), 'paper': ((B, .98),), 'dawn': ((B, .92), (S, 1.1))}
+TINTS = {'clouds-thin': TONES, 'clouds-medium': {**TONES, 'hero': ((B, .62), (S, .9)), 'back': ((B, .45), (S, .8))}, 'clouds-big': {**TONES, 'foot': ((B, .62), (S, .85)), 'trail': ((B, .75),)}}
+def tints():
+    for n, all in TINTS.items():
+        im = Image.open(f'{ART}/shared/{n}.png').convert('RGBA'); im = im.resize((2400, round(im.height * 2400 / im.width)), Image.LANCZOS)
+        for t, steps in all.items(): tint(im, *steps).save(f'{OUT}/{n}-{t}.webp', quality=78, method=5)
+    im = Image.open(f'{OUT}/cloud-bank.webp').convert('RGBA')
+    for t, v in {'far': .72, 'mid': .9}.items(): tint(im, (B, v)).save(f'{OUT}/cloud-bank-{t}.webp', quality=84, method=5)
+
+def letters():
+    im = Image.open(f'{ART}/hero/letters.png').convert('RGBA').crop((725, 385, 2000, 800))
+    for t, s, b in (('dim', 1.2, .55), ('lit', 1.5, 1.16)): tint(im, (P, .5), ('hue', -14), (S, s), (B, b)).save(f'{OUT}/letters-{t}.webp', quality=90, method=5)
+
 def bank():
     """The right half of the big clouds with a stepped, tapering inner end, so two of them can part like curtains."""
     im = Image.open(f'{ART}/shared/clouds-big.png').convert('RGBA'); k = im.width / 1500
@@ -67,5 +93,5 @@ def bank():
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     with ThreadPoolExecutor(6) as ex: sizes = list(ex.map(run, jobs))
-    bank()
+    bank(); tints(); letters()
     print(len(sizes), 'pictures', round(sum(sizes) / 1e6, 1), 'MB')

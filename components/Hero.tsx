@@ -68,12 +68,12 @@ export function Hero() {
         <div className="hero-art" aria-hidden="true">
           <picture className="hero-tunnel">
             <source media="(max-aspect-ratio: 4/5)" srcSet={art('phone-hero')} />
-            <img src={art('tunnel')} srcSet={artSet('tunnel')} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
+            <img data-plate="" data-solid="" src={art('tunnel')} srcSet={artSet('tunnel')} sizes="max(100vw, 178vh)" alt="" fetchPriority="high" />
           </picture>
-          <img className="front-gate" src={art('front-gate')} alt="" />
-          <div className="branches"><img className="branch-a" src={art('branch-left')} alt="" /><img className="branch-b" src={art('branch-right')} alt="" /></div>
+          <div className="front-gate"><img data-plate="" src={art('front-gate')} alt="" /></div>
+          <div className="branches"><div className="branch-a"><img data-plate="" src={art('branch-left')} alt="" fetchPriority="low" /></div><div className="branch-b"><img data-plate="" src={art('branch-right')} alt="" fetchPriority="low" /></div></div>
         </div>
-        <h1 className="word"><span className="sr">Follow the lantern</span><img className="word-dim" src={art('letters')} alt="" /><img className="word-lit" src={art('letters')} alt="" /></h1>
+        <h1 className="word"><span className="sr">Follow the lantern</span><img data-plate="" className="word-dim" src={art('letters-dim')} alt="" /><img data-plate="" className="word-lit" src={art('letters-lit')} alt="" /></h1>
         <div className="hero-copy">
           <p>Wisp is a free launcher for Minecraft: Java Edition. Packs, worlds, friends and servers, in one place.</p>
           <div className="row"><Link href="/download/" className="px-button">Get Wisp</Link><a href="#looks" className="px-button quiet">See inside</a></div>
@@ -81,10 +81,10 @@ export function Hero() {
         <img className="hero-ghost" src={art('ghost-look-right')} alt="" aria-hidden="true" />
         <div className="app-part">
           <div className="app-copy"><h2>One gate. Every world.</h2><p>Open Wisp and carry on where you stopped. Your last world is one press away.</p></div>
-          <div className="window"><img src={art('app-home')} alt="Wisp's Home screen: the world you played last, a Play button, and more worlds underneath." width={1280} height={800} /></div>
-          <img className="app-ghost" src={art('ghost-lean')} alt="" aria-hidden="true" />
+          <div className="window"><img data-plate="" data-solid="" src={art('app-home')} alt="Wisp's Home screen: the world you played last, a Play button, and more worlds underneath." width={1280} height={800} fetchPriority="low" /></div>
+          <img className="app-ghost" src={art('ghost-lean')} alt="" fetchPriority="low" aria-hidden="true" />
         </div>
-        <div className="hero-clouds" aria-hidden="true"><Strip src="clouds-medium" className="hc-mid" /><Strip src="clouds-big" className="hc-big" /></div>
+        <div className="hero-clouds" aria-hidden="true"><Strip first src="clouds-medium" tone="hero" className="hc-mid" /><Strip first src="clouds-big" className="hc-big" /></div>
       </div>
     </section>
   )

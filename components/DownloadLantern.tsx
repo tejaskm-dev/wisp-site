@@ -92,7 +92,7 @@ export function DownloadLantern({ heading: H }: { heading: 'h1' | 'h2' }) {
           </motion.ol>}
         </AnimatePresence>
       </div>
-      {H === 'h2' && <div className="curtain" aria-hidden="true">{['c1', 'c2', 'c3'].flatMap((c) => ['l', 'r'].map((s) => <div key={c + s} className={`bank ${c} ${s}`}><img src={art('cloud-bank')} alt="" /></div>))}</div>}
+      {H === 'h2' && <div className="curtain" aria-hidden="true">{['c1', 'c2', 'c3'].flatMap((c) => ['l', 'r'].map((s) => <div key={c + s} className={`bank ${c} ${s}`}><img src={art({ c1: 'cloud-bank-far', c2: 'cloud-bank-mid', c3: 'cloud-bank' }[c]!)} alt="" /></div>))}</div>}
       <div className="dl-foot">
         <p className="honest">Set up packs and skins today. Playing opens once Microsoft approves sign-in.</p>
         <p className="others">{(['mac', 'windows', 'linux'] as Desk[]).filter((s) => s !== desk).map((s) => <button key={s} className="plain" onClick={() => pick(s)}>{NAME[s]}</button>)}{desk && <button className="plain" onClick={send}>Copy a link for another computer</button>}{done && <a className="plain" href="mailto:wisplaunchercontact@gmail.com">I need help</a>}<Link className="plain" href="/versions/">All versions</Link></p>
