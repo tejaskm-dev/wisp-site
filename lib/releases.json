@@ -1,5 +1,122 @@
 [
  {
+  "version": "0.3.1",
+  "date": "2026-12-22",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.3.1",
+  "news": [
+   "Friends get in more reliably",
+   "Roles show up for the people who have them",
+   "Updates don't get stuck at 0 B",
+   "Host a server on your computer",
+   "Roles for your server",
+   "Friends, parties and chat",
+   "When a join fails, Wisp says why",
+   "Cloud sync, rebuilt",
+   "Mojang's fixes reach versions you already have",
+   "Skin studio",
+   "Four looks"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_aarch64.dmg",
+    "mb": 20
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_x64.dmg",
+    "mb": 21
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_x64-setup.exe",
+    "mb": 18
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_arm64-setup.exe",
+    "mb": 16
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_amd64.AppImage",
+    "mb": 99
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_aarch64.AppImage",
+    "mb": 97
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_amd64.deb",
+    "mb": 22
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp_0.3.1_arm64.deb",
+    "mb": 21
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp-0.3.1-1.x86_64.rpm",
+    "mb": 22
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.1/Wisp-0.3.1-1.aarch64.rpm",
+    "mb": 21
+   }
+  }
+ },
+ {
+  "version": "0.3.0",
+  "date": "2026-12-22",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.3.0",
+  "news": [
+   "Host a server on your computer",
+   "Roles for your server",
+   "Friends, parties and chat",
+   "When a join fails, Wisp says why",
+   "Cloud sync, rebuilt",
+   "Mojang's fixes reach versions you already have",
+   "Skin studio",
+   "Four looks"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_aarch64.dmg",
+    "mb": 19
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_x64.dmg",
+    "mb": 21
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_x64-setup.exe",
+    "mb": 18
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_arm64-setup.exe",
+    "mb": 16
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_amd64.AppImage",
+    "mb": 99
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_aarch64.AppImage",
+    "mb": 97
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_amd64.deb",
+    "mb": 22
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp_0.3.0_arm64.deb",
+    "mb": 21
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp-0.3.0-1.x86_64.rpm",
+    "mb": 22
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.0/Wisp-0.3.0-1.aarch64.rpm",
+    "mb": 21
+   }
+  }
+ },
+ {
   "version": "0.2.0",
   "date": "2026-11-19",
   "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.2.0",

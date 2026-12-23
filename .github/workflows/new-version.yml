@@ -1,0 +1,21 @@
+# Saves the newest public version of Wisp into the site, so the page is right even before GitHub answers.
+# Only commits when a version is new, and that commit makes Vercel publish the site again.
+name: New version
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --no-warnings scripts/release.mjs
+      - run: |
+          git diff --quiet lib/releases.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Newest public version of Wisp" lib/releases.json
+          git push

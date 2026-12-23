@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import Lenis from 'lenis'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { watchPlates } from '@/lib/plates'
 import { scroller } from '@/lib/scroll'
 import { Scrollbar } from './Scrollbar'
 import { Footer } from './Footer'
@@ -38,6 +39,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
     document.querySelectorAll('#main section, #main > div > *, .stop, .v-row, .foot').forEach((el) => { if (!el.classList.contains('journey-view') && !el.classList.contains('slots')) io.observe(el) })
     return () => { io.disconnect(); document.querySelectorAll('[data-off]').forEach((el) => el.removeAttribute('data-off')) }
   }, [path])
+
+  useEffect(() => watchPlates(), [path])
 
   // You carry the light: it follows the pointer, or whatever the keyboard has reached.
   useEffect(() => {

@@ -75,7 +75,7 @@ html[data-bar] { scrollbar-width: none; } html[data-bar]::-webkit-scrollbar { di
 
 /* The last scene. */
 .foot { position: relative; z-index: 3; margin-top: -18svh; min-height: 118svh; overflow: hidden; isolation: isolate; display: grid; grid-template-rows: auto 1fr; }
-.foot-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24svh); mask-image: linear-gradient(transparent, #000 24svh); } .foot-road { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; transform-origin: 50% 66%; } .foot-scene::after { content: ''; position: absolute; inset: auto 0 0; height: 48%; background: linear-gradient(transparent, rgb(18 9 7 / 0.94) 72%); }
+.foot-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 24svh); mask-image: linear-gradient(transparent, #000 24svh); } .foot-road { height: 100%; transform-origin: 50% 66%; } .foot-road > * { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 62%; will-change: transform; } .foot-scene::after { content: ''; position: absolute; inset: auto 0 0; height: 48%; background: linear-gradient(transparent, rgb(18 9 7 / 0.94) 72%); }
 .foot-clouds { --w: max(120vw, 1200px); top: 0; z-index: 0; }
 .foot-gate { position: relative; z-index: 1; margin-top: max(25vw, 260px); } .foot-beam { height: 44px; background: #7d2418 center / auto 100% repeat-x; box-shadow: 0 6px 0 #2a0d08; }
 .foot-lamps { display: flex; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 70px); height: clamp(230px, 23vw, 330px); }

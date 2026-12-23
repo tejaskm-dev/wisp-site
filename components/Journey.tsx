@@ -29,8 +29,10 @@ export function Journey({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (mode !== 'flow') return
-    const all = window.setTimeout(() => roomy() && root.current!.querySelectorAll('img').forEach((m) => { if (m.offsetParent) m.loading = 'eager' }), 2500)
-    return () => clearTimeout(all)
+    // Pictures start arriving two and a half screens ahead. Browsers left alone start much later, and a quick flick would outrun them.
+    const io = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); e.target.querySelectorAll('img').forEach((m) => { if (m.offsetParent) m.loading = 'eager' }) } }), { rootMargin: '0px 0px 250% 0px' })
+    root.current!.querySelectorAll('.journey-view > *').forEach((x) => io.observe(x))
+    return () => io.disconnect()
   }, [mode])
 
   useEffect(() => {
@@ -122,7 +124,7 @@ export function Journey({ children }: { children: React.ReactNode }) {
     document.addEventListener('click', click, true); document.addEventListener('focusin', focus)
     // Once the first screen has settled, fetch the rest of the walk, so a fast scroll never outruns the pictures.
     // Not on a slow or metered connection: there each scene fetches the next one as you go.
-    const fetchAll = window.setTimeout(() => roomy() && (el.querySelectorAll('img').forEach((m) => { m.loading = 'eager' }), PLACES.forEach((_, n) => clouds(n))), 2500)
+    const fetchAll = window.setTimeout(() => { if (!roomy()) return; el.querySelectorAll('img').forEach((m) => { m.loading = 'eager' }); PLACES.forEach((_, n) => clouds(n)) }, 2500)
     const first = location.hash.slice(1)
     ScrollTrigger.sort(); ScrollTrigger.refresh()
     const land = () => { ScrollTrigger.refresh(); go(first, true) }

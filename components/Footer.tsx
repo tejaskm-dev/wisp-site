@@ -29,7 +29,7 @@ export function Footer() {
   }, [path])
   return (
     <footer className="foot" ref={root}>
-      <div className="foot-scene" aria-hidden="true"><img className="foot-road" src={art('tunnel')} srcSet={artSet('tunnel')} sizes="max(100vw, 178vh)" alt="" loading="lazy" /></div>
+      <div className="foot-scene" aria-hidden="true"><div className="foot-road"><img data-plate="" data-solid="" src={art('tunnel')} srcSet={artSet('tunnel')} sizes="max(100vw, 178vh)" alt="" loading="lazy" /></div></div>
       <Strip src="clouds-big" tone="foot" className="foot-clouds" aria-hidden="true" />
       <div className="foot-gate">
         <div className="foot-beam" aria-hidden="true" style={{ backgroundImage: `url(${art('beam')})` }} />

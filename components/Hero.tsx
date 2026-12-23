@@ -31,7 +31,7 @@ export function Hero() {
       }
       const intro = gsap.timeline({ onUpdate: place })
         .to(lantern, { x: 0.45, y: 1.12, duration: 1.5, ease: 'sine.inOut' })
-        .to(lantern, { x: phone ? 0.9 : 1.04, y: 0.78, duration: 1.4, ease: 'sine.inOut' })
+        .to(lantern, { x: phone ? 0.86 : 1.04, y: phone ? 1.2 : 0.78, duration: 1.4, ease: 'sine.inOut' })
         .fromTo(word, { '--reach': phone ? '60vw' : '34vw' }, { '--reach': phone ? '230vw' : '150vw', duration: 1.6, ease: 'sine.inOut' }, 1.9)
       // The sweep waits for the opening to clear.
       const begin = () => { intro.play() }

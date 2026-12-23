@@ -110,7 +110,7 @@
 .all-files { max-width: 1040px; margin: -16svh auto 38svh; position: relative; z-index: 4; padding: clamp(28px, 4vw, 52px); background: #f1dcb2; color: #23130d; clip-path: var(--steps); --u: 8px; } .all-files h2 { font-size: 3.75rem; margin-bottom: 8px; } .all-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; margin-top: 28px; } .all-files .tap { display: inline-block; padding: 6px 0; } .all-files li a, .v-card li a { display: inline-block; padding: 9px 0; } .all-files li span, .v-card li span { color: #5b4335; }
 
 /* Two banks of cloud that part in the middle. At rest they are open. */
-.scene.download.arrives { padding-top: 32svh; } .curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; } .bank { position: absolute; width: var(--bw); } .bank.r { left: calc(50% + var(--gap)); } .bank.l { right: calc(50% + var(--gap)); } .bank img { will-change: transform; width: 100%; max-width: none; } .bank.l img { scale: -1 1; }
+.scene.download.arrives { padding-top: 32svh; } .curtain { position: absolute; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; } .bank { position: absolute; width: var(--bw); } .bank.r { left: calc(50% + var(--gap)); } .bank.l { right: calc(50% + var(--gap)); } .bank > * { will-change: transform; width: 100%; max-width: none; } .bank.l > * { scale: -1 1; }
 .bank.c1 { --bw: 92vw; --gap: 21vw; top: 24svh; z-index: -1; } .bank.c2 { --bw: 100vw; --gap: 19vw; top: 38svh; } .bank.c3 { --bw: 84vw; --gap: 24vw; top: 62svh; }
 
 /* Tall screens: words first, then the picture, framed on what matters. */
@@ -123,7 +123,7 @@
   .skins.skins { background: #6e160f; } .servers.servers { background: #f7e6c4; } .sync.sync { background: #2f1a14; }
   .scene:not(.download) { margin-top: 0; } .scene:not(.download) .stage-box { -webkit-mask-image: none; mask-image: none; }
   .hero-view::after, .scene:not(.download) .stage-box::after { content: ''; position: absolute; inset: auto 0 0; height: 26%; z-index: 3; background: linear-gradient(transparent, var(--next, var(--ink))); } .worlds { --next: #6e160f; } .friends { --next: #f7e6c4; } .servers { --next: #2f1a14; } .looks { margin-bottom: -1px; }
-  .sync .stage-box::after { display: none; } .scene.download.arrives { margin-top: -20svh; }
+  .sync .stage-box::after { display: none; } .scene.download.arrives { margin-top: -20svh; } .scene.download.arrives .stage-box { -webkit-mask-image: linear-gradient(transparent, #000 19svh); mask-image: linear-gradient(transparent, #000 19svh); }
   .stage-box::before { content: ''; position: absolute; inset: 0 0 auto; height: 18%; z-index: 3; background: linear-gradient(var(--edge-c, var(--ink)), transparent); } .skins { --edge-c: #6e160f; } .servers { --edge-c: #f7e6c4; } .sync { --edge-c: #2f1a14; }
   .looks { padding: 40px 0 120px; } .looks .copy { margin: 0; } .screen { flex-direction: column; height: 100svh; max-height: 820px; } .fold-plate { top: auto; bottom: 6px; left: 12px; translate: none; width: 104px; } .fold-plate b { font-size: 1rem; } .fold-line { left: 128px; right: 12px; bottom: 16px; font-size: 1rem; }
   .worlds .rope-line { --rw: 900px; left: 0; right: 0; width: auto; bottom: 40px; overflow-x: auto; overflow-y: hidden; padding: 24px 40px 30px; scroll-snap-type: x proximity; } .plaque-swing { scroll-snap-align: center; } .rope-run { height: 370px; }
@@ -160,7 +160,7 @@
 /* The opening: lanterns light one by one as the first pictures arrive, then the clouds part. */
 .loader { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: #120b08; animation: loader-off 0.4s 6s forwards; } html[data-seen] .loader { display: none; } @keyframes loader-off { to { opacity: 0; visibility: hidden; } }
 .loader-row { position: absolute; left: 50%; top: 24svh; width: min(860px, 92vw); translate: -50% 0; } .loader-beam { height: clamp(16px, 2.4vw, 26px); background: center / auto 100% repeat-x; margin: 0 -40vw; }
-.loader-lamps { display: flex; justify-content: space-between; padding: 0 2%; } .loader-lamps i { display: grid; justify-items: center; transform-origin: 50% 0; animation: hang 4s ease-in-out var(--d) infinite; } .loader-lamps i::before { content: ''; width: 4px; height: calc(16px + var(--drop) * 14px); background: #3a1c10; margin-bottom: -4px; }
+.loader-lamps { display: flex; justify-content: space-between; padding: 0 2%; } .loader-lamps i { display: grid; justify-items: center; align-content: start; transform-origin: 50% 0; animation: hang 4s ease-in-out var(--d) infinite; } .loader-lamps i::before { content: ''; width: 4px; height: calc(16px + var(--drop) * 14px); background: #3a1c10; margin-bottom: -4px; }
 .loader-lamps img { width: clamp(38px, 7vw, 74px); filter: brightness(0.2) saturate(0.5); transition: filter 0.45s, scale 0.45s cubic-bezier(0.3, 1.8, 0.5, 1); transform-origin: 50% 0; } .loader-lamps i.lit img { filter: brightness(1) drop-shadow(0 0 26px rgb(255 160 60 / 0.8)); scale: 1.1; }
 .loader-ghost { position: absolute; left: 0; top: calc(100% + 5svh); width: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.3, 1); } .loader-ghost img { width: clamp(84px, 11vw, 132px); margin-left: calc(clamp(84px, 11vw, 132px) / -2); animation: bob 1.6s ease-in-out infinite; }
 .loader .bank { --gap: -16vw; } .loader .bank.c1 { --bw: 90vw; top: auto; bottom: 0; } .loader .bank.c2 { --bw: 104vw; --gap: -20vw; top: auto; bottom: -9vw; } .loader .bank.c1 { z-index: auto; }
@@ -189,3 +189,8 @@
 .unroll-mark { flex: none; position: relative; width: 20px; height: 20px; transition: rotate 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); } .unroll-mark::before, .unroll-mark::after { content: ''; position: absolute; background: #8a1f17; } .unroll-mark::before { inset: 8px 0; } .unroll-mark::after { inset: 0 8px; transition: scale 0.25s; }
 .unroll[data-unrolled] .unroll-mark { rotate: 180deg; } .unroll[data-unrolled] .unroll-mark::after { scale: 1 0; } .unroll summary:hover .unroll-mark { rotate: 90deg; } .unroll[data-unrolled] summary:hover .unroll-mark { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { .unroll-mark, .unroll-mark::after { transition: none; } .unroll:not([open]) .unroll-mark { rotate: none; } .unroll[open] .unroll-mark::after { scale: 1 0; } .unroll:not([open]) .unroll-mark::after { scale: none; } }
+/* The smallest phones: the lantern is narrower than its usual words. */
+@media (max-width: 350px) { .paper :is(h1, h2) { font-size: 3rem; } .paper { gap: 1.6cqw; } .paper .lead, .paper .px-button { font-size: 1rem; } .paper .px-button { padding-inline: 14px; } }
+
+/* Between two scenes the branch has no edge of the screen to grow from, so it fades in instead of starting on a straight line. */
+.arrives .dl-branch { -webkit-mask-image: linear-gradient(transparent, #000 42%); mask-image: linear-gradient(transparent, #000 42%); }
