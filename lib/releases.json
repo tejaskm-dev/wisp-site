@@ -1,5 +1,71 @@
 [
  {
+  "version": "0.3.4",
+  "date": "2026-12-23",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.3.4",
+  "news": [
+   "The straw-hat ghost is Wisp's icon",
+   "Your own server lets you in",
+   "Servers you join stay in your lists",
+   "Wisp starts in the Wisp look",
+   "Friends can join through playit",
+   "A log of what Wisp and Minecraft did",
+   "Cloud sync doesn't get stuck",
+   "Roles show up for the people who have them",
+   "Updates don't get stuck at 0 B",
+   "Host a server on your computer",
+   "Roles for your server",
+   "Friends, parties and chat",
+   "When a join fails, Wisp says why",
+   "Cloud sync, rebuilt",
+   "Mojang's fixes reach versions you already have",
+   "Skin studio",
+   "Four looks"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_aarch64.dmg",
+    "mb": 22
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_x64.dmg",
+    "mb": 24
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_x64-setup.exe",
+    "mb": 18
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_arm64-setup.exe",
+    "mb": 16
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_amd64.AppImage",
+    "mb": 100
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_aarch64.AppImage",
+    "mb": 97
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_amd64.deb",
+    "mb": 22
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp_0.3.4_arm64.deb",
+    "mb": 22
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp-0.3.4-1.x86_64.rpm",
+    "mb": 22
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.3.4/Wisp-0.3.4-1.aarch64.rpm",
+    "mb": 22
+   }
+  }
+ },
+ {
   "version": "0.3.3",
   "date": "2026-12-23",
   "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.3.3",
