@@ -39,6 +39,7 @@ export function Footer() {
         <img className="foot-ghost" src={art('ghost-from-behind')} alt="" aria-hidden="true" loading="lazy" />
         <p className="foot-bye">Safe travels</p>
         <div className="foot-row"><Link href="/download/" className="px-button">Get Wisp</Link><a className="px-button quiet" href="mailto:wisplaunchercontact@gmail.com">Write to us</a><Link className="px-button quiet" href="/versions/">All versions</Link></div>
+        <nav className="foot-small" aria-label="Legal"><Link href="/privacy/">Privacy policy</Link><Link href="/terms/">Terms of service</Link></nav>
         <p className="legal">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT</p>
       </div>
       <Petals count={8} />

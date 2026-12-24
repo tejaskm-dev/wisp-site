@@ -10,6 +10,7 @@ const ASK: [string, React.ReactNode][] = [
   ['Will I need to own Minecraft?', 'Yes. Wisp is a launcher for Minecraft: Java Edition, and you will sign in with the Microsoft account that owns it.'],
   ['Why does my computer warn me about it?', <>The installers are not signed yet, so your computer checks with you the first time. The <Link href="/download/">download page</Link> shows the exact step after you press Download.</>],
   ['Which computers does it run on?', 'Mac (Apple chips and Intel), Windows and Linux.'],
+  ['What does Wisp know about me?', <>Very little. There is no Wisp account, there are no ads, and nothing is counted. The <Link href="/privacy/">privacy policy</Link> says it all, with everyone Wisp talks to by name.</>],
   ['Is it made by Mojang or Microsoft?', 'No. Wisp is made by its own developers, who answer for it.'],
   ['Something is broken. Who do I tell?', <>Write to <a href="mailto:wisplaunchercontact@gmail.com">wisplaunchercontact@gmail.com</a>. Say which computer you have and what you were doing.</>],
 ]
