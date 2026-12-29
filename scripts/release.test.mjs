@@ -8,4 +8,8 @@ assert.deepEqual(all.map((x) => x.version), ['0.11.0', '0.10.0', '0.9.0'])
 assert.equal(latest(all).version, '0.10.0') // 0.11.0 is still uploading
 assert.deepEqual(all[0].news, ['Good thing'])
 assert.deepEqual(readReleases({ message: 'rate limit' }), [])
+const app = readReleases([r('v0.4.0', [...full('0.4.0'), { name: 'Wisp_0.4.0_android.apk', size: 22131655 }, { name: 'Wisp_0.4.0_android_arm64-v8a.apk', size: 13e6 }]), r('v0.3.4', full('0.3.4'))])
+assert.deepEqual(app[0].files.android, { url: 'https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_android.apk', mb: 22 })
+assert.equal(app[1].files.android, undefined) // older versions are whole without the app
+assert.equal(latest(app).version, '0.4.0')
 console.log('ok: public versions only, newest complete one first')

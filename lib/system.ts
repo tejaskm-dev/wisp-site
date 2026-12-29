@@ -1,11 +1,12 @@
-export type System = 'mac' | 'windows' | 'linux' | 'phone' | 'unknown'
+export type System = 'mac' | 'windows' | 'linux' | 'android' | 'iphone' | 'unknown'
 export type Found = { system: System; arm: boolean }
 type Hints = { platform?: string; mobile?: boolean; getHighEntropyValues?: (h: string[]) => Promise<{ architecture?: string }> }
 
 export function readSystem(ua: string, touchPoints = 0): System {
-  if (/iPhone|iPad|iPod|Android/i.test(ua)) return 'phone'
+  if (/Android/i.test(ua)) return 'android'
+  if (/iPhone|iPad|iPod/i.test(ua)) return 'iphone'
   // iPads introduce themselves as Macs, but no Mac has a touch screen.
-  if (/Macintosh|Mac OS X/i.test(ua)) return touchPoints > 1 ? 'phone' : 'mac'
+  if (/Macintosh|Mac OS X/i.test(ua)) return touchPoints > 1 ? 'iphone' : 'mac'
   if (/Windows/i.test(ua)) return 'windows'
   if (/CrOS/i.test(ua)) return 'unknown'
   if (/Linux|X11/i.test(ua)) return 'linux'

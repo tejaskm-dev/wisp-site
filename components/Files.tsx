@@ -4,6 +4,7 @@ const ALL: [string, [FileId, string][]][] = [
   ['Mac', [['mac-arm', 'M1 or newer'], ['mac-intel', 'Intel']]],
   ['Windows', [['win-x64', 'Most computers'], ['win-arm', 'ARM']]],
   ['Linux', [['appimage-x64', 'AppImage'], ['deb-x64', 'Debian, Ubuntu'], ['rpm-x64', 'Fedora, openSUSE'], ['appimage-arm', 'AppImage, ARM'], ['deb-arm', 'Debian, Ubuntu, ARM'], ['rpm-arm', 'Fedora, openSUSE, ARM']]],
+  ['Android', [['android', 'Android 8 or newer']]],
 ]
 /** Every installer of one version, by computer. */
 export function Files({ release, level: H = 'h3' }: { release: Release; level?: 'h3' | 'h4' }) {

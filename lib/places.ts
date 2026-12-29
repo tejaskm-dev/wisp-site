@@ -22,7 +22,7 @@ export const PLACES: Place[] = [
     { art: 'outfit-robe', h: 'Layers, like a paint program', p: 'Start from ready-made ones for shading, outlines and clothes in your colour, then make them yours.' },
     { art: 'ghost-happy', h: 'Then show it off', p: 'Five emotes, a turntable, and a free camera that gets close to every pixel.' },
     { art: 'outfit-cloak', h: 'Hats, capes and extras', p: 'Pieces you can wear over any skin without repainting it.', next: true }],
-    know: ['Bring in a PNG, or fetch a player’s current skin by name.', 'Wearing your skin in the game needs Microsoft sign-in, which is waiting for approval.'] },
+    know: ['Bring in a PNG, or fetch a player’s current skin by name.', 'To wear your skin in the game, save it and upload it on minecraft.net.'] },
   { id: 'friends', name: 'Friends', line: 'A seat by the fire.', bg: 'clearing', who: 'sit-hat', title: 'Sit down, stay a while', text: 'See who is around and gather a party. It stays off until you turn it on.', stops: [
     { art: 'plaque', label: '7KQM-2XRD-9FTW', h: 'Add someone with a code', p: 'You each have a friend code. Share yours, and nothing happens until the other person says yes.' },
     { art: 'log-cushion', h: 'Gather a party', p: 'Invite the people you play with and see what everyone is up to.' },

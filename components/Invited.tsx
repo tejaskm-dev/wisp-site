@@ -44,7 +44,7 @@ export function Invited() {
             <button className="px-button quiet small" onClick={copy}>Copy the code</button>
             <p className="invite-said" role="status">{said}</p>
             <p className="invite-more" data-now={tried || undefined}><b>Nothing opened?</b> {words.by}</p>
-            <p className="invite-more"><b>No Wisp yet?</b> It’s free for Mac, Windows and Linux. <Link href="/download/">Get Wisp</Link>, then open this link again.</p>
+            <p className="invite-more"><b>No Wisp yet?</b> It’s free for Mac, Windows, Linux and Android. <Link href="/download/">Get Wisp</Link>, then open this link again.</p>
           </>}
         </>}
       </div>

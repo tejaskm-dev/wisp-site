@@ -11,7 +11,7 @@ const jersey = localFont({ src: '../node_modules/@fontsource/jersey-10/files/jer
 
 export const metadata: Metadata = {
   title: { default: 'Wisp, a free launcher for Minecraft: Java Edition', template: '%s | Wisp' },
-  description: 'Packs, worlds, skins, friends and servers in one free launcher for Mac, Windows and Linux.',
+  description: 'Packs, worlds, skins, friends and servers in one free launcher for Mac, Windows and Linux, with an app for Android.',
 }
 export const viewport: Viewport = { themeColor: '#17110e', width: 'device-width', initialScale: 1 }
 

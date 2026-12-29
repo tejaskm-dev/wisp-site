@@ -127,7 +127,7 @@ export function Skins({ lead }: Lead) {
         </Piece>
       </Stage>
       <Words id="skins" lead={lead} title="Dress for the road" text="Paint your own skin in 3D, in layers, one pixel at a time. Turn it, pose it, save it."><label className="paint"><span>Paint the traveller</span><input type="range" min={0} max={100} value={edge} onChange={(e) => { touched.current = true; setEdge(Number(e.target.value)) }} /></label>
-        <p className="note">Wearing it in the game opens once Microsoft approves sign-in.</p></Words>
+        <p className="note">To wear it in the game, save it and upload it on minecraft.net.</p></Words>
     </section>
   )
 }

@@ -1,9 +1,10 @@
 // Which Wisp versions the site offers. The build script and the page itself both read GitHub through this.
 const REPO = 'tejaskm-dev/wisp-launcher'
 export const RELEASES_API = `https://api.github.com/repos/${REPO}/releases?per_page=100`
-export type FileId = 'mac-arm' | 'mac-intel' | 'win-x64' | 'win-arm' | 'appimage-x64' | 'appimage-arm' | 'deb-x64' | 'deb-arm' | 'rpm-x64' | 'rpm-arm'
+export type FileId = 'mac-arm' | 'mac-intel' | 'win-x64' | 'win-arm' | 'appimage-x64' | 'appimage-arm' | 'deb-x64' | 'deb-arm' | 'rpm-x64' | 'rpm-arm' | 'android'
 export type Release = { version: string; date: string; page: string; news: string[]; files: Partial<Record<FileId, { url: string; mb: number }>> }
-export type FullRelease = Release & { files: Record<FileId, { url: string; mb: number }> }
+/** Versions before 0.4.0 have no Android app, so a version is whole without one. */
+export type FullRelease = Release & { files: Record<Exclude<FileId, 'android'>, { url: string; mb: number }> }
 
 const names = (v: string): Record<FileId, string> => ({
   'mac-arm': `Wisp_${v}_aarch64.dmg`, 'mac-intel': `Wisp_${v}_x64.dmg`,
@@ -11,6 +12,7 @@ const names = (v: string): Record<FileId, string> => ({
   'appimage-x64': `Wisp_${v}_amd64.AppImage`, 'appimage-arm': `Wisp_${v}_aarch64.AppImage`,
   'deb-x64': `Wisp_${v}_amd64.deb`, 'deb-arm': `Wisp_${v}_arm64.deb`,
   'rpm-x64': `Wisp-${v}-1.x86_64.rpm`, 'rpm-arm': `Wisp-${v}-1.aarch64.rpm`,
+  android: `Wisp_${v}_android.apk`,
 })
 type Raw = { tag_name?: string; draft?: boolean; published_at?: string; body?: string; assets?: { name: string; size: number; state?: string }[] }
 const order = (v: string) => v.split('.').map(Number).reduce((a, n) => a * 1000 + n, 0)
@@ -42,4 +44,4 @@ export function readReleases(raw: unknown): Release[] {
   }).sort((a, b) => order(b.version) - order(a.version))
 }
 /** The newest version with an installer for every computer, so one that is still uploading is never offered. */
-export const latest = (all: Release[]) => all.find((r) => Object.keys(names('')).every((k) => r.files[k as FileId])) as FullRelease | undefined
+export const latest = (all: Release[]) => all.find((r) => Object.keys(names('')).every((k) => k === 'android' || r.files[k as FileId])) as FullRelease | undefined
