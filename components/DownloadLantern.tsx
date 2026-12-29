@@ -61,7 +61,9 @@ export function DownloadLantern({ heading: H }: { heading: 'h1' | 'h2' }) {
   const desk = system === 'mac' || system === 'windows' || system === 'linux' || system === 'android' ? system : null
   const scan = desk === 'android' && own !== 'android'
   const chosen = desk ? kind || KINDS[desk][0]?.[0] || '' : ''
-  const file: File | null = desk === 'mac' ? (chosen === 'intel' ? 'mac-intel' : 'mac-arm') : desk === 'windows' ? (arm ? 'win-arm' : 'win-x64') : desk === 'linux' ? (`${chosen}-${arm ? 'arm' : 'x64'}` as File) : desk === 'android' ? 'android' : null
+  // What this computer runs on says nothing about another one: that gets the usual files.
+  const armHere = arm && desk === own
+  const file: File | null = desk === 'mac' ? (chosen === 'intel' ? 'mac-intel' : 'mac-arm') : desk === 'windows' ? (armHere ? 'win-arm' : 'win-x64') : desk === 'linux' ? (`${chosen}-${armHere ? 'arm' : 'x64'}` as File) : desk === 'android' ? 'android' : null
   const got = file ? release.files[file] : undefined
   const pick = (s: Desk) => { setSystem(s); setKind(''); setDone(false); setHelp(false) }
   const send = async () => {
