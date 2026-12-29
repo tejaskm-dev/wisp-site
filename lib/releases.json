@@ -1,5 +1,72 @@
 [
  {
+  "version": "0.4.0",
+  "date": "2026-12-29",
+  "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.4.0",
+  "news": [
+   "Sign in with Microsoft and play",
+   "Wisp for Android",
+   "Host a server on your Android phone",
+   "Spectate",
+   "Bring your things over",
+   "A Journal like an album",
+   "A welcome in every look",
+   "Phones and tablets on your server",
+   "Groups",
+   "Setups shared with friends",
+   "Storage you can manage",
+   "Mods kept away from your files",
+   "Modpack servers that start",
+   "Privacy policy, terms and a Report button"
+  ],
+  "files": {
+   "mac-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_aarch64.dmg",
+    "mb": 25
+   },
+   "mac-intel": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_x64.dmg",
+    "mb": 27
+   },
+   "win-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_x64-setup.exe",
+    "mb": 21
+   },
+   "win-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_arm64-setup.exe",
+    "mb": 19
+   },
+   "appimage-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_amd64.AppImage",
+    "mb": 103
+   },
+   "appimage-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_aarch64.AppImage",
+    "mb": 100
+   },
+   "deb-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_amd64.deb",
+    "mb": 26
+   },
+   "deb-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_arm64.deb",
+    "mb": 25
+   },
+   "rpm-x64": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp-0.4.0-1.x86_64.rpm",
+    "mb": 26
+   },
+   "rpm-arm": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp-0.4.0-1.aarch64.rpm",
+    "mb": 25
+   },
+   "android": {
+    "url": "https://github.com/tejaskm-dev/wisp-launcher/releases/download/v0.4.0/Wisp_0.4.0_android.apk",
+    "mb": 20
+   }
+  }
+ },
+ {
   "version": "0.3.4",
   "date": "2026-12-23",
   "page": "https://github.com/tejaskm-dev/wisp-launcher/releases/tag/v0.3.4",
